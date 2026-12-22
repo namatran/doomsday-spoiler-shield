@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Doomsday Spoiler Shield",
+  "version": "1.0.0",
+  "description": "Removes Avengers: Doomsday spoilers from X, YouTube, Reddit, Instagram, Facebook, Google and the rest of the web until Dec 22, 2026.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3fI+BztM8BWeePNvCMJvZxflo5ufg0MmgBLEIZOB5g+NHp7CbnXVRBkOGSjybbTaMY5ztIGTmGdYfRiEfOVodtnyDHM2DssZMSm+cDVufb+90DlBljUjMIEn+VNIzpheyALQYI/auJCkKZ7LVYbYNjO4mcbsq1IACG/4nHFwclQMMKDQ6bb/ZCIXTSobUKTwreH372xSJHCLv7rfP4lBWk5038YgmmGBaocbwPEWGLLBIbIuLTDV33ipc+Z7ydyIfggrBerWz02LjCMoohf3g2huA0/mrIugXarPD9XAnNs6Sb3U7spZ49MLwHJBQfgJ9czZmsS/65vT5MeRGZQeBwIDAQAB",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Doomsday Spoiler Shield"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/keywords.js",
+        "src/matcher.js",
+        "src/sites.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
