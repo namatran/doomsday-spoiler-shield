@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Avengers: Doomsday review — a news site</title>
+<script>
+  window.__SS_TEST_SITE = "none";
+  const p = new URLSearchParams(location.search);
+  // ?expired=1 pretends it's Dec 23; ?paused=1 pretends the user paused it.
+  window.__SS_TEST_SETTINGS = p.get("expired") ? { debugNow: new Date(2026, 11, 23).getTime() }
+    : p.get("paused") ? { pausedUntil: Date.now() + 600000 } : {};
+</script>
+<script src="../src/keywords.js"></script><script src="../src/matcher.js"></script>
+<script src="../src/sites.js"></script><script src="../src/content.js"></script>
+</head><body><p>Article body.</p><ul><li>Marvel news item</li><li>Weather</li></ul></body></html>

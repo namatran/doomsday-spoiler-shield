@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shield fixtures</title>
+<script>
+  // ?site=x|youtube|reddit|instagram|facebook|google|none
+  window.__SS_TEST_SITE = new URLSearchParams(location.search).get("site") || "none";
+  window.__SS_TEST_SETTINGS = {};
+</script>
+<script src="../src/keywords.js"></script>
+<script src="../src/matcher.js"></script>
+<script src="../src/sites.js"></script>
+<script src="../src/content.js"></script>
+<style>body{font:14px sans-serif;margin:20px} .card{border:1px solid #ccc;margin:6px;padding:6px}</style>
+</head>
+<body>
+<h2>Fixtures</h2>
+<pre id="result">running…</pre>
+
+<!-- X -->
+<div data-testid="cellInnerDiv" class="card" data-expect="hit"><article><span>Avengers: Doomsday first reactions</span></article></div>
+<div data-testid="cellInnerDiv" class="card" data-expect="hit"><article><span>Thor </span><span>dies at the end??</span></article></div>
+<div data-testid="cellInnerDiv" class="card" data-expect="keep"><article><span>Made sourdough today</span></article></div>
+<div data-testid="trend" class="card" data-expect="hit">#AvengersDoomsday · 120K posts</div>
+
+<!-- YouTube -->
+<ytd-rich-item-renderer class="card" data-expect="hit"><a title="DOOMSDAY ending EXPLAINED"><img alt=""></a></ytd-rich-item-renderer>
+<ytd-rich-item-renderer class="card" data-expect="keep"><a title="Cooking pasta 101">Cooking pasta 101</a></ytd-rich-item-renderer>
+<ytd-compact-video-renderer class="card" data-expect="hit"><img alt="Robert Downey Jr reaction"></ytd-compact-video-renderer>
+
+<!-- Reddit -->
+<shreddit-post class="card" post-title="Post-credit scene discussion — Avengers 5" data-expect="hit"></shreddit-post>
+<shreddit-post class="card" post-title="My cat learned a trick" data-expect="keep">My cat learned a trick</shreddit-post>
+
+<!-- Instagram / Facebook -->
+<article class="card" data-expect="hit"><img alt="Photo by marvelstudios. May be an image of Doctor Doom"></article>
+<div role="article" class="card" data-expect="hit">Just saw it. Wolverine cameo!!!</div>
+<div role="article" class="card" data-expect="keep">Happy birthday Sam!</div>
+
+<!-- Google -->
+<div id="rso">
+  <div class="g card" data-expect="hit"><h3>Avengers: Doomsday review – Rotten Tomatoes</h3></div>
+  <div class="g card" data-expect="keep"><h3>Best pizza near me</h3></div>
+</div>
+<div id="botstuff"><div data-hveid="sec" class="card" data-expect="keep"><div data-hveid="a" class="card" data-expect="hit">Doctor Doom theory</div><div data-hveid="b" class="card" data-expect="keep">Pizza oven tips</div></div></div>
+<ul role="listbox"><li role="option" class="card" data-expect="hit">avengers doomsday ending</li></ul>
+
+<!-- Generic page content -->
+<ul>
+  <li class="card" data-expect="hit">Breaking: Marvel confirms box office record</li>
+  <li class="card" data-expect="keep">Local news: road closures this weekend</li>
+</ul>
+<div class="card" data-expect="hit"><p>Doctor Doom’s twist explained</p></div>
+<input id="box" value="avengers doomsday" data-expect="keep">
+
+<!-- Added later, like infinite scroll -->
+<div id="later"></div>
+
+<script>
+  setTimeout(() => {
+    document.getElementById("later").insertAdjacentHTML("beforeend",
+      '<div data-testid="cellInnerDiv" class="card" data-expect="hit" id="late1"><span>Spoiler: Loki returns</span></div>' +
+      '<li class="card" data-expect="hit" id="late2">New Fantastic Four cameo leaked</li>' +
+      '<div data-testid="cellInnerDiv" class="card" data-expect="keep" id="late3"><span>Good morning</span></div>');
+  }, 300);
+
+  setTimeout(() => {
+    const site = window.__SS_TEST_SITE;
+    const rows = [];
+    let pass = 0, fail = 0;
+    document.querySelectorAll("[data-expect]").forEach((el) => {
+      // Hidden if the element, an ancestor, or all of its visible text is removed.
+      const hidden = getComputedStyle(el).display === "none" ||
+        !!el.closest('[data-ss="hit"]') ||
+        (el.tagName !== "INPUT" && !el.getAttribute("post-title") && el.innerText.trim() === "") ||
+        (el.getAttribute("post-title") && getComputedStyle(el).display === "none");
+      const invisible = getComputedStyle(el).visibility === "hidden";
+      const want = el.dataset.expect === "hit";
+      // On a site page only that site's markup (plus generic fallback) is in scope.
+      const ok = want ? hidden : !hidden && !invisible;
+      if (ok) pass++; else fail++;
+      if (!ok) rows.push("FAIL " + (want ? "should hide" : "should show") + ": " +
+        (el.getAttribute("post-title") || el.value || el.textContent || el.outerHTML).trim().slice(0, 70));
+    });
+    document.getElementById("result").textContent =
+      `site=${site} pass=${pass} fail=${fail}\n` + rows.join("\n");
+    window.__result = { site, pass, fail, rows };
+  }, 1200);
+</script>
+</body>
+</html>
